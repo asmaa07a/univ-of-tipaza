@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>University of Tipaza</title>
+</head>
+<body>
+
+  <!-- Logo and title -->
+  <header>
+   <img src="images.jpg" alt="University Logo" width="100" height="100">
+    <h1>University of Tipaza</h1>
+   
+  </header>
+
+  <hr>
+
+  <!-- Information (in a paragraph) -->
+  <section>
+    <h2>About the University</h2>
+    <p>
+      The University of Tipaza is a public higher education institution located
+      in the wilaya of Tipaza, Algeria. It was founded in 2011 and offers a
+      variety of faculties, departments and fields of study to students.
+      The university aims to provide quality education and to support research
+      and student life. For more information, you can contact the university
+      by email: info@univ-tipaza.dz or by phone: +213 34 12 34 56 
+    </p>
+  </section>
+
+  <hr>
+
+  <!-- YouTube video -->
+  <section>
+    <h2>Video</h2>
+    <iframe width="320" height="180"
+      src="https://www.youtube.com/embed/2TecSXl2Zbo"
+      title="YouTube video" allowfullscreen>
+    </iframe>
+  </section>
+
+  <hr>
+
+  <!-- Student form -->
+  <section>
+    <h2>Student Registration</h2>
+    <form id="studentForm">
+      <p>
+        <label>Last name:</label><br>
+        <input type="text" id="lastName" required>
+      </p>
+      <p>
+        <label>First name:</label><br>
+        <input type="text" id="firstName" required>
+      </p>
+      <p>
+        <label>Email:</label><br>
+        <input type="email" id="email" required>
+      </p>
+      <p>
+        <label>Level:</label><br>
+        <select id="level">
+          <option>L 1</option>
+          <option>L 2</option>
+          <option>L 3</option>
+          <option>Master 1</option>
+          <option>Master 2</option>
+        </select>
+      </p>
+      <button type="submit">Submit</button>
+    </form>
+
+    <p id="message"></p>
+
+    <h3>Registered Students</h3>
+    <table border="1" cellpadding="5">
+      <thead>
+        <tr>
+          <th>Last name</th>
+          <th>First name</th>
+          <th>Email</th>
+          <th>Level</th>
+        </tr>
+      </thead>
+      <tbody id="list"></tbody>
+    </table>
+  </section>
+
+  <script>
+    document.getElementById("studentForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var lastName = document.getElementById("lastName").value;
+      var firstName = document.getElementById("firstName").value;
+      var email = document.getElementById("email").value;
+      var level = document.getElementById("level").value;
+
+      var row = "<tr><td>" + lastName + "</td><td>" + firstName + "</td><td>" +
+                email + "</td> <td>" + level + "</td></tr>";
+      document.getElementById("list").innerHTML += row;
+
+      document.getElementById("message").textContent =
+        "Thank you " + firstName + " " + lastName + "! Your information has been saved.";
+
+      document.getElementById("studentForm").reset();
+    });
+  </script>
+
+</body>
+</html>
